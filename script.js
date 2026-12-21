@@ -1,32 +1,46 @@
+// MOBILE MENU
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 
-menuButton.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.textContent = isOpen ? "×" : "☰";
-});
-
-nav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.textContent = "☰";
+if (menuButton && nav) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.textContent = isOpen ? "×" : "☰";
   });
-});
 
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+    });
   });
-}, { threshold: 0.12 });
+}
 
-document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+// FOOTER YEAR
+const year = document.getElementById("year");
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
+
+// REVEAL ANIMATION
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+}
+
+// PORTFOLIO FOLDERS
 const folderCards = document.querySelectorAll(".folder-card");
 const folderHome = document.getElementById("folder-home");
 const folderContent = document.getElementById("folder-content");
@@ -41,8 +55,13 @@ const folderNames = {
 
 folderCards.forEach(card => {
   card.addEventListener("click", () => {
-
     const folder = card.dataset.folder;
+    const selectedProjects = document.getElementById(folder + "-projects");
+
+    if (!selectedProjects) {
+      console.error("Folder content not found:", folder);
+      return;
+    }
 
     folderTitle.innerHTML = `
       <div class="eyebrow">OUR PORTFOLIO</div>
@@ -53,24 +72,28 @@ folderCards.forEach(card => {
       item.hidden = true;
     });
 
-    document.getElementById(folder + "-projects").hidden = false;
+    selectedProjects.hidden = false;
 
     folderHome.hidden = true;
     folderContent.hidden = false;
+    folderBack.hidden = false;
 
     document.getElementById("work").scrollIntoView({
-      behavior: "smooth"
+      behavior: "smooth",
+      block: "start"
     });
   });
 });
 
-folderBack.addEventListener("click", () => {
+// BACK BUTTON
+if (folderBack) {
+  folderBack.addEventListener("click", () => {
+    folderContent.hidden = true;
+    folderHome.hidden = false;
 
-  folderContent.hidden = true;
-  folderHome.hidden = false;
-
-  document.getElementById("work").scrollIntoView({
-    behavior: "smooth"
+    document.getElementById("work").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
   });
-
-});
+}
