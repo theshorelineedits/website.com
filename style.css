@@ -500,7 +500,7 @@ h1 {
 
 /* WORK SECTION */
 
-.work-section {
+#work {
   background: #0d1218;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
