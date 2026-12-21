@@ -1539,17 +1539,6 @@ h1 {
   overflow: visible;
 }
 
-.folder-tab {
-  position: absolute;
-  top: -12px;
-  left: 22px;
-  width: 75px;
-  height: 13px;
-  background: #829bad;
-  border-radius: 7px 7px 0 0;
-  z-index: 5;
-}
-
 .folder-number {
   position: absolute;
   top: 24px;
