@@ -1532,3 +1532,36 @@ h1 {
   left: 22px;
   z-index: 3;
 }
+/* FOLDER CATEGORY & TAB FIX */
+
+.folder-cover {
+  position: relative;
+  overflow: visible;
+}
+
+.folder-tab {
+  position: absolute;
+  top: -12px;
+  left: 22px;
+  width: 75px;
+  height: 13px;
+  background: #829bad;
+  border-radius: 7px 7px 0 0;
+  z-index: 5;
+}
+
+.folder-number {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 4;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.folder-cover-title {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 4;
+}
