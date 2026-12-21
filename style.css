@@ -1462,3 +1462,73 @@ h1 {
     padding: 15px;
   }
 }
+/* SHORELINEEDITS — VISIBLE NEON GLOW FIX */
+
+#work {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #070a10;
+  box-shadow:
+    inset 0 0 35px rgba(60,120,190,.08),
+    0 0 25px rgba(70,120,200,.08);
+}
+
+#work::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(65,140,255,.30),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(145,75,255,.25),
+      transparent 35%
+    );
+}
+
+#work::after {
+  content: "";
+  position: absolute;
+  width: 75%;
+  height: 2px;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #477fdb,
+    #a16aff,
+    transparent
+  );
+
+  box-shadow:
+    0 0 10px #477fdb,
+    0 0 25px #8955ff,
+    0 0 40px #8955ff;
+}
+
+#folder-home,
+#folder-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* CATEGORY LABEL ALIGNMENT */
+
+.folder-number {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 3;
+}
