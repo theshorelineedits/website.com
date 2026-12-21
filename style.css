@@ -1524,21 +1524,6 @@ h1 {
   z-index: 1;
 }
 
-/* CATEGORY LABEL ALIGNMENT */
-
-.folder-number {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  z-index: 3;
-}
-/* FOLDER CATEGORY & TAB FIX */
-
-.folder-cover {
-  position: relative;
-  overflow: visible;
-}
-
 .folder-number {
   position: absolute;
   top: 24px;
@@ -1553,4 +1538,26 @@ h1 {
   left: 24px;
   bottom: 24px;
   z-index: 4;
+}
+/* FINAL FOLDER ALIGNMENT FIX */
+
+.folder-cover {
+  position: relative;
+  overflow: visible;
+}
+
+.folder-number {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 5;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.folder-cover-title {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  z-index: 5;
 }
