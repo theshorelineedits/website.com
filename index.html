@@ -53,17 +53,93 @@
       </div>
     </section>
 
-    <section class="work-section section" id="work">
-      <div class="section-wrap">
-        <div class="work-heading reveal"><div><div class="eyebrow">SELECTED CREATIVE</div><h2>Made to make<br><span class="gradient-text">an impression.</span></h2></div><p>Every edit starts with a story. Add your best client projects here to turn this section into your portfolio.</p></div>
-        <div class="work-grid">
-          <div class="work-card work-one reveal"><div class="work-visual visual-one"><span class="visual-label">01 — BRAND FILM</span><div class="visual-shape"></div><strong>MAKE<br>IT MATTER.</strong><span class="play">▶</span></div><div class="work-meta"><b>Brand storytelling</b><span>Concept · Edit · Finish</span></div></div>
-          <div class="work-card work-two reveal"><div class="work-visual visual-two"><span class="visual-label">02 — SOCIAL REEL</span><div class="visual-sun"></div><strong>OWN<br>THE MOMENT.</strong><span class="play">▶</span></div><div class="work-meta"><b>Social media reel</b><span>Rhythm · Motion · Captions</span></div></div>
-          <div class="work-card work-three reveal"><div class="work-visual visual-three"><span class="visual-label">03 — CREATOR EDIT</span><div class="visual-ring"></div><strong>YOUR<br>STORY, AMPLIFIED.</strong><span class="play">▶</span></div><div class="work-meta"><b>Creator content</b><span>Story · Pace · Polish</span></div></div>
+    <section class="section-wrap section" id="work">
+
+  <!-- MAIN FOLDER VIEW -->
+  <div id="folder-home">
+
+    <div class="section-heading reveal">
+      <div class="eyebrow">SELECTED CREATIVE</div>
+      <h2>Explore our <span class="gradient-text">work.</span></h2>
+      <p>Choose a category to explore our creative projects.</p>
+    </div>
+
+    <div class="folder-grid">
+
+      <div class="folder-card" data-folder="brand">
+        <div class="folder-cover brand-cover">
+          <span>01</span>
+          <h3>BRAND FILM</h3>
         </div>
-        <p class="portfolio-note">Portfolio preview artwork — replace these panels with your actual video thumbnails and project links.</p>
+        <h3>Brand Film</h3>
+        <p>Cinematic brand storytelling.</p>
       </div>
-    </section>
+
+      <div class="folder-card" data-folder="social">
+        <div class="folder-cover social-cover">
+          <span>02</span>
+          <h3>SOCIAL REELS</h3>
+        </div>
+        <h3>Social Reels</h3>
+        <p>Creative edits for social media.</p>
+      </div>
+
+      <div class="folder-card" data-folder="creator">
+        <div class="folder-cover creator-cover">
+          <span>03</span>
+          <h3>CREATOR EDITS</h3>
+        </div>
+        <h3>Creator Edits</h3>
+        <p>Stories made for creators.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- FOLDER CONTENT VIEW -->
+  <div id="folder-content" hidden>
+
+    <button class="folder-back" id="folder-back">
+      ← Back
+    </button>
+
+    <div id="folder-title"></div>
+
+    <div id="folder-projects">
+
+      <!-- BRAND FILM -->
+      <div class="folder-projects" id="brand-projects" hidden>
+        <p>Brand Film projects coming soon.</p>
+      </div>
+
+      <!-- SOCIAL REELS -->
+      <div class="folder-projects" id="social-projects" hidden>
+
+        <div class="portfolio-card">
+          <div class="portfolio-video">
+            <video controls playsinline preload="metadata">
+              <source src="YOUR_CLOUDINARY_DELIVERY_URL" type="video/mp4">
+            </video>
+          </div>
+
+          <div class="portfolio-info">
+            <h3>DBCITY MALL</h3>
+            <span>Social Media Reel · Video Editing</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CREATOR EDITS -->
+      <div class="folder-projects" id="creator-projects" hidden>
+        <p>Creator Edit projects coming soon.</p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
 
     <section class="section-wrap section" id="instagram-portfolio">
   <div class="section-heading reveal">
